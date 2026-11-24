@@ -1,8 +1,8 @@
 # ApiTienda
 
-Configura `DATABASE_URL` en `.env` para una base PostgreSQL que use el esquema `public`. Ejecuta los comandos desde la carpeta `api`.
+Set `DATABASE_URL` in `.env` to point to a PostgreSQL database that uses the `public` schema. Run the commands from the API project directory.
 
-## Base de datos nueva
+## New database
 
 ```powershell
 npm ci
@@ -10,15 +10,20 @@ npx prisma migrate deploy
 npm run build
 ```
 
-## Base de datos existente
+## Existing database
 
-Si la base ya contiene las tablas originales de la tienda y todavía no tiene historial de Prisma, comprueba que su estructura coincida con la migración `0_init`. Si coincide, registra esa migración como aplicada antes de ejecutar las pendientes.
+If the database already contains the original store tables and has no Prisma migration history, verify that its existing store tables match the `0_init` migration. If they match, mark `0_init` as applied.
 
 ```powershell
 npm ci
 npx prisma migrate resolve --applied 0_init
+```
+
+If the database already has a Prisma migration history, run `npx prisma migrate status` to check which migrations are pending. If you previously created the user and permission tables manually, compare them with `20261123000000_users_rbac`. Mark that migration as applied only if the tables match its SQL.
+
+Then apply any pending migrations and build the API.
+
+```powershell
 npx prisma migrate deploy
 npm run build
 ```
-
-Si ya existe un historial de Prisma, usa `npx prisma migrate status` para revisar el estado antes de desplegar. Si las tablas de usuarios y permisos se crearon anteriormente con SQL, compara su estructura con la migración `20261123000000_users_rbac` antes de decidir si corresponde registrarla como aplicada.
