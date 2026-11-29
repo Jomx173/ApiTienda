@@ -1,8 +1,8 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
-//import authRouter from "./routes/authRouter.js";
-//import userRouter from "./routes/userRouter.js";
+import authRouter from "./routes/authRoutes.js";
+import userRouter from "./routes/userRouter.js";
 
 import {requestLogger} from "./middlewares/requestLogger.js";
 import {errorHandler} from "./middlewares/errorHandler.js";
@@ -39,9 +39,8 @@ app.get("/debug/ip", (req, res) => {
         forwardedFor: req.headers["x-forwarded-for"] ?? null,
     });
 });
-// Las rutas de las Api se registraan aqui.
-//app.use("/api/auth", authRouter);
-//app.use("/api/users", userRouter);
+app.use("/api/auth", authRouter);
+app.use("/api/users", userRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

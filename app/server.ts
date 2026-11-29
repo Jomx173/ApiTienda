@@ -1,23 +1,26 @@
-import "dotenv/config";
-import app from "../app/app.js";
-import { prisma } from "../app/lib/prisma.js";
+import { env } from "./config/index.js";
+import { logger } from "./lib/logger.js";
 
-const PORT = Number(process.env.PORT ?? 3000);
-async function main() {
+async function main(): Promise<void> {
+    // Cargar los módulos después de validar el entorno.
+    const [{ default: app }, { prisma }] = await Promise.all([
+        import("./app.js"),
+        import("./lib/prisma.js"),
+    ]);
 
     await prisma.$connect();
-    console.log("PostgreSQL conectado correctamente");
-    const server = app.listen(PORT, () => {
-        console.log(`API ejecutándose en http://localhost:${PORT}`);
+
+    logger.info("PostgreSQL conectado correctamente");
+
+    app.listen(env.PORT, () => {
+        logger.info(
+            { port: env.PORT },
+            "API iniciada correctamente"
+        );
     });
-    const shutdown = () => server.close(async () => {
-        await prisma.$disconnect();
-        process.exit(0);
-    });
-    process.on("SIGINT", shutdown);
-    process.on("SIGTERM", shutdown);
 }
-main().catch((error) => {
-    console.error("Error iniciando API:", error);
-    process.exit(1);
+
+main().catch((error: unknown) => {
+    logger.fatal({ err: error }, "Error iniciando API");
+    process.exitCode = 1;
 });

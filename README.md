@@ -10,6 +10,18 @@ npx prisma migrate deploy
 npm run build
 ```
 
+## Authentication
+
+Set `JWT_SECRET` in `.env` to a secret of at least 32 bytes. Start the built API with `npm start`.
+
+| Method | Endpoint | Request |
+| --- | --- | --- |
+| POST | `/api/auth/register` | JSON with `first_name`, `last_name`, `email`, and `password`. New accounts start without roles. |
+| POST | `/api/auth/login` | JSON with `email` and `password`. Read the token from `data.accessToken`. |
+| GET | `/api/users/me` | Send `Authorization: Bearer <accessToken>` to retrieve the account, roles, and permissions. |
+
+Registration passwords must be at least 12 characters and at most 72 UTF-8 bytes.
+
 ## Existing database
 
 If the database already contains the original store tables and has no Prisma migration history, verify that its existing store tables match the `0_init` migration. If they match, mark `0_init` as applied.
