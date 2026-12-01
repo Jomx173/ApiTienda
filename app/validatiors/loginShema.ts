@@ -12,3 +12,4 @@ export const loginSchema = z.strictObject({
 });
 
 export type LoginSchema = z.infer<typeof loginSchema>;
+export type LoginInput = LoginSchema;
