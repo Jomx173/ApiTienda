@@ -18,8 +18,8 @@ export function signAccessToken(userId: number): string {
     const options: SignOptions = {
         algorithm: "HS256",
         expiresIn: TOKEN_EXPIRATION_SECONDS,
-        issuer: "webstore-api",
-        audience: "webstore",
+        issuer: "NegociosWeb-api",
+        audience: "NegociosWeb",
         subject: String(userId),
     };
 
@@ -29,9 +29,8 @@ export function signAccessToken(userId: number): string {
 export function verifyAccessToken(token: string) {
     return jwt.verify(token, getJwtSecret(), {
         algorithms: ["HS256"],
-        issuer: "webstore-api",
-        audience: "webstore",
+        issuer: "NegociosWeb-api",
+        audience: "NegociosWeb",
     });
 }
-export const ACCESS_TOKEN_EXPIRATION_SECONDS = 
-TOKEN_EXPIRATION_SECONDS;
+export const ACCESS_TOKEN_EXPIRATION_IN = TOKEN_EXPIRATION_SECONDS;

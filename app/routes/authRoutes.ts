@@ -2,7 +2,7 @@ import { Router } from "express";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { AppError } from "../errors/AppError.js";
-import { ACCESS_TOKEN_EXPIRATION_SECONDS, signAccessToken } from "../lib/jwt.js";
+import { ACCESS_TOKEN_EXPIRATION_IN, signAccessToken } from "../lib/jwt.js";
 import { prisma } from "../lib/prisma.js";
 import { validateRequest } from "../middlewares/validateRequest.js";
 
@@ -53,7 +53,7 @@ authRouter.post("/login", validateRequest({ body: credentialsSchema }), async (r
   res.set("Cache-Control", "no-store").json({
     success: true,
     requestId: req.id,
-    data: { accessToken, tokenType: "Bearer", expiresIn: ACCESS_TOKEN_EXPIRATION_SECONDS },
+    data: { accessToken, tokenType: "Bearer", expiresIn: ACCESS_TOKEN_EXPIRATION_IN },
   });
 });
 
